@@ -1,6 +1,6 @@
 # k-ecosystem-semcheck
 
-K1989 · 版本增量建议 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1989 · 版本增量建议 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SemVer 2.0.0 版本增量自动建议器，按破坏性变更 -> 主版本归零升级、新增符号 -> 次版本归零升级、其余 -> 补丁位递增。
 
@@ -11,7 +11,7 @@ SemVer 2.0.0 版本增量自动建议器，按破坏性变更 -> 主版本归零
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import ecosystem_semcheck;`：
 
 ```sh
-k add kense-labs/k-ecosystem-semcheck --version "^0.1.0"
+k add kense-labs/k-ecosystem-semcheck --version "^0.1.1"
 k lock
 k audit
 ```
