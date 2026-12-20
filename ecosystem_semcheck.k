@@ -1,7 +1,7 @@
 namespace ecosystem_semcheck;
 
 import std;
-import .internal.core;
+import .internal.ecosystem_semcheck_core;
 
 struct VersionBump {
     ok:    bool = false,
@@ -17,7 +17,7 @@ fn semcheck_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn suggest_version(maj: i64, min: i64, pat: i64, breaking: i64, added: i64) -> VersionBump {
-    if !core::non_neg_ver(maj, min, pat) || breaking < 0 || added < 0 {
+    if !ecosystem_semcheck_core::non_neg_ver(maj, min, pat) || breaking < 0 || added < 0 {
         return VersionBump { ok: false, rc: 1, .. };
     }
     if breaking > 0 { return VersionBump { ok: true, rc: 0, major: maj + 1, minor: 0, patch: 0 }; }

@@ -1,4 +1,4 @@
-namespace core;
+namespace ecosystem_semcheck_core;
 
 import std;
 
