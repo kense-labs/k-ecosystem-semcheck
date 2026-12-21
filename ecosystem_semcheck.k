@@ -11,12 +11,12 @@ struct VersionBump {
     patch: i64  = 0,
 }
 
-fn semcheck_diagnostic(rc: i64) -> const u8[:] {
+inline fn semcheck_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "negative_version_or_change_count";
 }
 
-fn suggest_version(maj: i64, min: i64, pat: i64, breaking: i64, added: i64) -> VersionBump {
+inline fn suggest_version(maj: i64, min: i64, pat: i64, breaking: i64, added: i64) -> VersionBump {
     if !ecosystem_semcheck_core::non_neg_ver(maj, min, pat) || breaking < 0 || added < 0 {
         return VersionBump { ok: false, rc: 1, .. };
     }
